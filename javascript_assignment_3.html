@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Monster Selector</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f7ff;
+      padding: 30px;
+    }
+
+    h2 {
+      margin-bottom: 15px;
+    }
+
+    .box {
+      width: 450px;
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    select {
+      padding: 8px;
+      width: 200px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      margin-bottom: 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th,
+    td {
+      padding: 8px;
+      border-bottom: 1px solid #eee;
+    }
+
+    th {
+      background: #eef0ff;
+      width: 35%;
+      text-align: left;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="box">
+    <h2>Monster Information</h2>
+
+   
+    <select id="monsterSelect">
+      <option value="">-</option>
+      
+    </select>
+
+    
+    <table>
+      <tr>
+        <th>Name</th>
+        <td id="m-name"></td>
+      </tr>
+      <tr>
+        <th>Type</th>
+        <td id="m-type"></td>
+      </tr>
+      <tr>
+        <th>Element</th>
+        <td id="m-element"></td>
+      </tr>
+      <tr>
+        <th>HP</th>
+        <td id="m-hp"></td>
+      </tr>
+      <tr>
+        <th>Attack</th>
+        <td id="m-atk"></td>
+      </tr>
+      <tr>
+        <th>Defense</th>
+        <td id="m-def"></td>
+      </tr>
+    </table>
+  </div>
+
+  <script>
+    
+    const monsters = [
+      { name: "Slime", type: "Beast", element: "Water", hp: 50, atk: 10, def: 5 },
+      { name: "Goblin", type: "Humanoid", element: "Earth", hp: 80, atk: 18, def: 10 },
+      { name: "Dragon", type: "Dragon", element: "Fire", hp: 300, atk: 45, def: 30 },
+      { name: "Undead Knight", type:"Undead", element:"Dark", hp:150, atk:25, def:20 }
+
+    ];
+
+
+   
+    const selectEl = document.getElementById("monsterSelect");
+
+    const nameTd = document.getElementById("m-name");
+    const typeTd = document.getElementById("m-type");
+    const elementTd = document.getElementById("m-element");
+    const hpTd = document.getElementById("m-hp");
+    const atkTd = document.getElementById("m-atk");
+    const defTd = document.getElementById("m-def");
+
+
+    
+    function loadSelectMenu() {
+      monsters.forEach(mon => {
+        const opt = document.createElement("option");
+        opt.textContent = mon.name;
+        opt.value = mon.name;
+        selectEl.appendChild(opt);
+      });
+    }
+
+
+    
+    function clearAll() {
+      nameTd.textContent = "";
+      typeTd.textContent = "";
+      elementTd.textContent = "";
+      hpTd.textContent = "";
+      atkTd.textContent = "";
+      defTd.textContent = "";
+    }
+
+
+    
+    function showMonster(name) {
+      const mon = monsters.find(m => m.name === name);
+      if (!mon) return clearAll();
+
+      nameTd.textContent = mon.name;
+      typeTd.textContent = mon.type;
+      elementTd.textContent = mon.element;
+      hpTd.textContent = mon.hp;
+      atkTd.textContent = mon.atk;
+      defTd.textContent = mon.def;
+    }
+
+  
+    selectEl.onchange = function () {
+      if (this.value === "") {
+        clearAll();  
+      } else {
+        showMonster(this.value);
+      }
+    };
+
+
+    loadSelectMenu();
+    clearAll();   
+  </script>
+
+</body>
+</html>
